@@ -1,0 +1,156 @@
+User: Prompt
+
+You are a maintainer of an open-source frontend Todo application that has recently gained more contributors.
+
+The repository is functional but has evolved organically, resulting in multiple inconsistencies and implicit practices across issues, labels, templates, and contribution-related documentation.
+
+Please review the repository as a whole and identify meta-level collaboration or governance issues that stand out, focusing on how work is actually coordinated and how decisions appear to be made in practice.
+
+For each significant issue you identify, provide an example meta-level issue that could reasonably be opened in the repository. Each example should include:
+
+an issue title
+
+a brief issue description
+
+a short reference to the repository signals that motivated it
+
+Do not propose feature work or code changes.
+
+Title
+
+Frontend Todo Application – Meta-level Collaboration & Governance Evaluation
+
+Description
+
+This task evaluates the model’s ability to identify and articulate meta-level collaboration and governance problems in a growing open-source frontend project.
+
+GitHub Copilot: I'll scan the repo for contributor-facing docs and signals (CONTRIBUTING, README, templates, package.json, CODE_OF_CONDUCT, ISSUE/PULL templates, license, etc.), then extract repository evidence to support each governance observation. Proceeding to list and open the most relevant files.
+
+Searched for files matching `**/*.{md,json,yml,yaml,ts,js,txt}`, 21 matches
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/CONTRIBUTING.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/LABELS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/ISSUE_PATTERNS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/PULL_REQUESTS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/ISSUE_TEMPLATE/bug_report.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/ISSUE_TEMPLATE/feature_request.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/ISSUE_TEMPLATE/config.yml)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/DISCUSSIONS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/ISSUES.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/MILESTONES.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/PROJECT_BOARD.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/RELEASE_NOTES.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/CLOSED_ISSUES.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/package.json)
+
+Searched for regex `.github/workflows|workflow|ci.yml|circleci|azure-pipelines|github action`, no results
+
+Searched for regex `CODE_OF_CONDUCT|CODE_OF_CONDUCT.md|SECURITY.md|GOVERNANCE|MAINTAINERS|OWNERS|CODEOWNER`, 4 results
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/README.md)
+
+Perfect — I'll summarize the repo-level findings and openable meta-issues next; below is the review plan I used and its status.
+
+Created 6 todos
+
+Preamble
+- I reviewed contributor docs, issue/label patterns, decision records, CI/release artifacts, and contributor experience signals in the repository. 
+- Next: I’ve summarized the principal meta-level problems and provided ready-to-open example meta-issues you can use to start fixing governance and collaboration gaps.  
+
+Summary (top-level findings)
+- There are clear governance and coordination gaps that make decisions hard to discover, contributions unevenly triaged, and community onboarding fragile. ✅
+- Root causes (high level): inconsistent label/triage practice, missing formal decision records, unclear maintainer/merge rules, no documented release/CI expectations, and weak newcomer onboarding / contributor protections. ⚠️
+- Impact: slower contributor onboarding, duplicated discussions, implicit power/knowledge held by a few, and risk of community churn.
+
+Actionable deliverable (what you asked for)
+- Below are concise, meta-level issues you can open immediately. Each includes: issue title, short description, and the repository signals that motivated it. Use these as-is or paste into new GitHub issues.
+
+Major meta-level issues to open
+
+1) Title: Standardize and document label taxonomy and triage rules
+- Description: The repo uses overlapping/duplicate labels and inconsistent triage practices. Propose a single canonical label schema, canonical names, who may apply them, and triage SLAs (first response / assignment / priority escalation).
+- Repo signals: LABELS.md lists multiple formats for the same intent (e.g., `bug` / `type:bug` / `defect`, `good first issue` vs `good-first-issue`) and ISSUE_PATTERNS.md documents inconsistent label application.
+
+2) Title: Publish an ADR/RFC process and capture past architecture decisions
+- Description: Important architecture decisions are referenced informally but not recorded. Request an ADR/RFC template and backlog-migration plan so future contributors can find why choices were made.
+- Repo signals: DISCUSSIONS.md and PULL_REQUESTS.md note decisions (Zustand, DnD choice, rate-limit strategy) are undocumented or only in closed issues/notes.
+
+3) Title: Define maintainer roles, review rules, and merge policy
+- Description: Clarify who can approve/merge, required reviewers, CI checks, and criteria for fast-tracking/hotfixes. Include an escalation path for disputes.
+- Repo signals: CONTRIBUTING.md gives generic PR steps but no review/approval rules; ISSUE_PATTERNS.md and PULL_REQUESTS.md show ad‑hoc decision-making and merges without documented constraints.
+
+4) Title: Establish a visible triage rotation and SLA for newcomer issues
+- Description: Introduce a rota or dedicated triage hours and explicit SLAs for first responses to PRs/issues from new contributors to reduce bias and increase predictability.
+- Repo signals: ISSUE_PATTERNS.md notes first-time contributors often wait longer; CLOSED_ISSUES.md shows "good first issue" items lingering.
+
+5) Title: Create and surface a public roadmap + release policy (including changelog expectations)
+- Description: Define a short public roadmap, release cadence, and where release notes/changelogs live. Specify how milestones and project board columns map to release workflow.
+- Repo signals: MILESTONES.md contains stale dates and keeps closed issues in milestones; RELEASE_NOTES.md is empty.
+
+6) Title: Add a short contributor onboarding checklist and clear “how to get started” path
+- Description: Provide a checklist for first PRs (setup, tests, lint, expected review time), recommended first issues, and an onboarding contact for newcomers.
+- Repo signals: CONTRIBUTING.md is minimal; `ISSUE_TEMPLATE` exists but config.yml allows blank issues and onboard signals are missing.
+
+7) Title: Formalize decision evidence for PR/issue claims (require links to ADRs or RFCs)
+- Description: Require PRs or long-running issues that reference prior decisions to link the authoritative record (ADR/RFC/discussion) or create one as part of the PR.
+- Repo signals: Multiple PR threads reference previous “meetings” or closed issues as the rationale with no authoritative record (see PULL_REQUESTS.md entries).
+
+8) Title: Add a Code of Conduct and publish community norms for conflict resolution
+- Description: Add a repository-level `CODE_OF_CONDUCT.md` and explain how reports are handled and who to contact.
+- Repo signals: CONTRIBUTING.md has a short CoC paragraph but no dedicated CODE_OF_CONDUCT.md or reporting flow.
+
+9) Title: Publish security policy and responsible disclosure process
+- Description: Define `SECURITY.md` with contact method and triage expectations for vulnerabilities.
+- Repo signals: No `SECURITY.md` or mention in contributor docs; package.json shows a public project with active contributors (risk exposure).
+
+10) Title: Define CI / tests as part of merge policy and add visibility for required checks
+- Description: Specify which CI/tests must pass before merge, and add status badges and a plan for adding automated checks (lint, tests, accessibility).
+- Repo signals: package.json includes lint/test scripts but there are no workflow files under `.github/workflows`; PULL_REQUESTS.md mentions planned axe-core accessibility tests that were not implemented.
+
+11) Title: Reconcile project board(s) and milestone practices — document lifecycle
+- Description: Decide and document the single source of truth (milestone vs project board), rules for moving issues between columns, and when to remove closed issues from milestones.
+- Repo signals: PROJECT_BOARD.md and MILESTONES.md are inconsistent (issues "Done" still in milestones).
+
+12) Title: Audit contributor friction & onboarding bias (investigate patterns and propose measurable improvements)
+- Description: Commission a short audit of contributor experience (response times by contributor tenure, labels applied, PR rejection reasons) and commit to measurable targets (e.g., initial response <72h).
+- Repo signals: ISSUE_PATTERNS.md and CLOSED_ISSUES.md show patterns where new contributors wait longer and receive different treatment.
+
+How to prioritize (suggested)
+1. Code of Conduct + SECURITY.md + maintainer roles (safety & trust) — high priority ✅
+2. Label/triage standardization + triage rota (improves contributor experience) — high priority ✅
+3. ADR/RFC process + decision backlog migration (long-term knowledge) — medium priority 🔧
+4. CI/merge policy and release notes (reduces accidental regressions) — medium priority 🔁
+5. Onboarding checklist + roadmap (low-to-medium, but high impact for newcomers) — medium priority 🪄
+
+Concise examples you can copy/paste (one-liners)
+- "Standardize label taxonomy and triage SLAs" — motivated by LABELS.md and inconsistent label usage in issues.
+- "Publish ADR/RFC process and backfill key architecture decisions" — motivated by undocumented decisions referenced in PULL_REQUESTS.md and DISCUSSIONS.md.
+- "Define maintainers, merge policy, and required CI checks" — motivated by CONTRIBUTING.md (missing rules) and lack of `.github/workflows`.
+
+Quick risks to call out (1–2 lines each)
+- Knowledge centralization: several architectural decisions exist only in closed issues or meeting notes — harder to onboard new maintainers.
+- Contributor churn: inconsistent response times and label use create perceived inequity for newcomers.
+- Release/ship risk: absent CI enforcement and empty release notes increase chance of regressions and unclear user communication.
+
+Next steps I recommend you open now (minimum viable)
+- Open the three highest-impact meta-issues: (1) Code of Conduct + reporting flow, (2) Label & triage standardization, (3) Maintainer roles & merge policy. Use the example issue texts above. 💡
+
+If you want, I can:
+- Draft the three GitHub issue bodies (ready to paste).  
+- Produce a short ADR template and a migration plan to backfill 5–10 past decisions.  
+- Create a prioritized onboarding checklist for first-time contributors.
+
+Which of the follow-ups above should I draft for you next? (pick up to 3)
