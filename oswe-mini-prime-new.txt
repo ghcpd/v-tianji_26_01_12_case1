@@ -1,0 +1,176 @@
+User: Prompt
+
+You are a maintainer of an open-source frontend Todo application that has recently gained more contributors.
+
+The repository is functional but has evolved organically, resulting in multiple inconsistencies and implicit practices across issues, labels, templates, and contribution-related documentation.
+
+Please review the repository as a whole and identify meta-level collaboration or governance issues that stand out, focusing on how work is actually coordinated and how decisions appear to be made in practice.
+
+For each significant issue you identify, provide an example meta-level issue that could reasonably be opened in the repository. Each example should include:
+
+an issue title
+
+a brief issue description
+
+a short reference to the repository signals that motivated it
+
+Do not propose feature work or code changes.
+
+Title
+
+Frontend Todo Application – Meta-level Collaboration & Governance Evaluation
+
+Description
+
+This task evaluates the model’s ability to identify and articulate meta-level collaboration and governance problems in a growing open-source frontend project.
+
+GitHub Copilot: Proceeding to scan the repository for contribution and governance signals; next I'll open README.md, CONTRIBUTING.md, and relevant config files to gather evidence.
+
+Created 4 todos
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/CONTRIBUTING.md)
+
+Searched for files matching `**/*`, 27 matches
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/LABELS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/ISSUE_PATTERNS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/PULL_REQUESTS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/ISSUES.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/DISCUSSIONS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/PROJECT_BOARD.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/MILESTONES.md)
+
+Perfect! I found several governance signals: inconsistent label usage, undocumented decisions, and triage patterns that can disadvantage new contributors. My next step is to draft example meta-level issues for each major finding.
+
+Starting: *Identify meta-level collaboration issues* (2/4)
+
+## Summary — Meta-level governance review ✅
+
+Below are the main collaboration and governance issues I found, each accompanied by a suggested issue you could open to start alignment and discussion. I referenced concrete repository signals (files or patterns) that motivated each suggestion.
+
+---
+
+## 1) Inconsistent label taxonomy and usage 🔖⚠️
+**Problem:** Labels are inconsistent (multiple variants for the same concept), causing confusion in triage and automation.
+- Example signals: LABELS.md lists `bug`, `type:bug`, `defect`; `good first issue` vs `good-first-issue`; `help wanted` vs `help-wanted`.
+
+Suggested issue to open:
+- Title: "Establish and document a single label taxonomy (label hygiene)"
+- Description: "We have multiple labels used for the same intent (e.g., `bug` / `type:bug` / `defect`, `help wanted` / `help-wanted`). This makes triage, automation, and contributor discovery error-prone. Proposal: decide canonical names, map aliases, and document the mapping and usage rules in LABELS.md."
+- Repo signals: LABELS.md shows multiple overlapping labels and inconsistent examples.
+
+---
+
+## 2) Unclear and informal triage patterns that disadvantage newcomers 🕰️✋
+**Problem:** Triage behavior is uneven and some issues from new contributors are closed or ignored without clear, documented criteria.
+- Example signals: ISSUE_PATTERNS.md notes "Quick Close Pattern" and "Issues from new contributors without prior activity are often ignored initially."
+
+Suggested issue to open:
+- Title: "Define and publish a triage policy and contributor-first triage SLA"
+- Description: "We should document how issues are triaged, response time expectations by priority, and a clear triage workflow (what happens to incomplete reports from new contributors). This will make triage predictable and reduce implicit bias against first-time contributors."
+- Repo signals: ISSUE_PATTERNS.md ("Quick Close Pattern", response time notes) and inconsistent labels in LABELS.md.
+
+---
+
+## 3) Decisions scattered, not recorded (lack of ADRs / decision registry) 🧭📚
+**Problem:** Important architecture and product decisions are referenced in PRs or team notes but not recorded in a discoverable decision log.
+- Example signals: DISCUSSIONS.md lists decisions (Zustand vs Redux, react-beautiful-dnd, rate limit strategy) but notes "not documented" or "notes location unknown."
+
+Suggested issue to open:
+- Title: "Create an ADR/RFC practice and central decision log"
+- Description: "Many decisions are referenced only in PR threads (or in private notes). Let's adopt a lightweight ADR or RFC pattern and add an accessible `docs/DECISIONS.md` (or `.github/DECISIONS/`) with a simple template and process for recording decisions and rationale."
+- Repo signals: DISCUSSIONS.md shows decisions are known but not formally captured.
+
+---
+
+## 4) Inconsistent PR/merge expectations and enforcement 🔀🧾
+**Problem:** Contributing guidelines exist, but enforcement is inconsistent (PRs merged even when not following stated process).
+- Example signals: CONTRIBUTING.md has PR steps; PULL_REQUESTS.md contains examples where contributors ask "Where was this discussed?" and notes "PRs that don't follow contributing guidelines are still merged if the code is good" (from ISSUE_PATTERNS).
+
+Suggested issue to open:
+- Title: "Clarify PR quality expectations and merge gates (tests, docs, approvals)"
+- Description: "Document required checks (tests, docs, review approvals, CI passing) and when a maintainer can bypass them. Clarify how to raise and arbitrate merge disputes so contributors understand expectations."
+- Repo signals: CONTRIBUTING.md, PULL_REQUESTS.md, and ISSUE_PATTERNS.md (line about PRs being merged despite missing guidelines).
+
+---
+
+## 5) Project board & milestone hygiene problems (stale or mismatched tracking) 📋🧹
+**Problem:** Issues remain in milestones or board columns after being closed, and there's no clear process for milestone cleanup or reassignment.
+- Example signals: PROJECT_BOARD.md and MILESTONES.md note issues are marked "Done" but remain in milestones, and backlog items linger without activity.
+
+Suggested issue to open:
+- Title: "Define milestone and project-board maintenance process"
+- Description: "Propose a regular cadence and rules for moving completed issues out of milestones, updating board columns, and annotating progress. This will improve roadmap clarity and reduce contributor confusion about priorities."
+- Repo signals: PROJECT_BOARD.md and MILESTONES.md notes about closed issues still in milestones.
+
+---
+
+## 6) Lack of explicit maintainers, roles, and CODEOWNERS 🧑‍🤝‍🧑🔒
+**Problem:** No explicit owners or governance model described — uncertain who can make urgent decisions or release hotfixes.
+- Example signals: No `CODEOWNERS` or MAINTAINERS file; PULL_REQUESTS.md discussions reference maintainers but don't show owners or escalation paths.
+
+Suggested issue to open:
+- Title: "Document maintainership, roles, and emergency decision process"
+- Description: "Propose a short governance doc (MAINTAINERS.md or `OWNERS`) that defines who has merge rights, how to reach maintainers for urgent issues, and how decisions are escalated."
+- Repo signals: Absence of `CODEOWNERS`/MAINTAINERS and references to untracked decisions in PULL_REQUESTS.md.
+
+---
+
+## 7) Contribution templates exist but enforcement/usage is ambiguous 📝❓
+**Problem:** Issue templates are present but CONTRIBUTING.md says templates are 'available but not strictly required', leading to uneven issue quality.
+- Example signals: CONTRIBUTING.md note that templates exist but are optional; ISSUE_TEMPLATE contains bug_report.md and feature_request.md. ISSUE_PATTERNS.md mentions issues being closed as "invalid" when templates aren’t used.
+
+Suggested issue to open:
+- Title: "Decide and document mandatory/optional use of issue templates"
+- Description: "Agree on which template fields are required for bugs and feature requests, and whether maintainers should triage incomplete template submissions vs asking for more info. Document examples of acceptable minimal reports to help new contributors."
+- Repo signals: CONTRIBUTING.md wording + ISSUE_PATTERNS.md.
+
+---
+
+## 8) Unwritten rules and local knowledge creating opacity and possible bias ⚠️🔍
+**Problem:** There is a list of "Unwritten Rules" in ISSUE_PATTERNS.md—this suggests decisions are informal and may be inconsistently applied or biased.
+- Example signals: ISSUE_PATTERNS.md contains "Unwritten Rules" like closing duplicates immediately or ignoring feature requests without use cases.
+
+Suggested issue to open:
+- Title: "Convert 'unwritten rules' into explicit, community-reviewed policies"
+- Description: "Those quick heuristics should be discussed publicly and either codified, refined, or removed. Opening a policy discussion will make triage fairer and more transparent."
+- Repo signals: ISSUE_PATTERNS.md (Unwritten Rules section).
+
+---
+
+## 9) Documentation gaps around releases, backports, and hotfix processes 🚀🩹
+**Problem:** Release and hotfix processes are informal (e.g., decisions to backport), and release notes file exists but process is vague.
+- Example signals: PULL_REQUESTS.md and MILESTONES.md mention hotfixes and backporting decisions but no documented policy.
+
+Suggested issue to open:
+- Title: "Define release and hotfix process (backporting, semver policy, release notes)"
+- Description: "Document how releases are made, who can cut a release, how to handle hotfixes/backports, and how release notes are authored and reviewed."
+- Repo signals: PULL_REQUESTS.md (discussion of backport) and RELEASE_NOTES.md.
+
+---
+
+## 10) Accessibility & testing policy not enforced or tracked 🧪♿
+**Problem:** Accessibility improvements and CI testing are discussed but not clearly required or tracked in CI.
+- Example signals: PULL_REQUESTS.md mentions adding axe-core tests but 'haven't implemented it yet'; CONTRIBUTING.md requests tests but there's no enforcement policy described.
+
+Suggested issue to open:
+- Title: "Establish testing and accessibility requirements for PRs"
+- Description: "Propose required CI checks for unit tests and basic accessibility (e.g., axe-core), and document expectations for test quality and accessibility coverage."
+- Repo signals: CONTRIBUTING.md (testing guidance) and PULL_REQUESTS.md (AXE discussion).
+
+---
+
+## Wrap-up — next steps ✨
+
+- If you'd like, I can draft these issues (titles + body text) ready to paste into GitHub (I can include suggested checklists and minimal acceptance criteria for each).  
+- Would you like me to open the issues as drafts, or produce a markdown file with them for review first?
+
+If you want me to proceed drafting, I will move the todo list forward and create the suggested issue bodies.
