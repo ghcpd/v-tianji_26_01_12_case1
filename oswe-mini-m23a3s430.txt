@@ -1,0 +1,104 @@
+User: Prompt
+
+You are a maintainer of an open-source frontend Todo application that has recently gained more contributors.
+
+The repository is functional but has evolved organically, resulting in multiple inconsistencies and implicit practices across issues, labels, templates, and contribution-related documentation.
+
+Please review the repository as a whole and identify meta-level collaboration or governance issues that stand out, focusing on how work is actually coordinated and how decisions appear to be made in practice.
+
+For each significant issue you identify, provide an example meta-level issue that could reasonably be opened in the repository. Each example should include:
+
+an issue title
+
+a brief issue description
+
+a short reference to the repository signals that motivated it
+
+Do not propose feature work or code changes.
+
+Title
+
+Frontend Todo Application – Meta-level Collaboration & Governance Evaluation
+
+Description
+
+This task evaluates the model’s ability to identify and articulate meta-level collaboration and governance problems in a growing open-source frontend project.
+
+GitHub Copilot: I'll scan the repository files (README, CONTRIBUTING, package.json, templates) to find governance and collaboration signals.
+
+Searched for files matching `**/*`, 27 matches
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/CONTRIBUTING.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/ISSUES.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/LABELS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/PULL_REQUESTS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/ISSUE_PATTERNS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/DISCUSSIONS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/ISSUE_TEMPLATE/config.yml)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/ISSUE_TEMPLATE/bug_report.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/RELEASE_NOTES.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/MILESTONES.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/PROJECT_BOARD.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/package.json)
+
+Perfect — I reviewed the repo files and notes. Below are the main meta-level collaboration and governance issues I found, each with an example issue you could open next.
+
+## Key findings (summary) ✅
+I found multiple coordination gaps: inconsistent labels and triage patterns, informal/unwritten rules, missing decision records and role definitions, and gaps in contributor-facing policies (release notes, CoC, security). Below are focused meta-issues you can open to start addressing each area.
+
+1) Title: Standardize issue & PR label taxonomy
+- Description: The repository uses multiple overlapping label names (e.g., `bug` vs `type:bug`, `good first issue` vs `good-first-issue`, `help wanted` vs `help-wanted`) which makes triage, automation, and contributor discovery harder. Propose a single canonical label set and a lightweight migration plan.
+- Repo signals: LABELS.md lists inconsistent label variants.
+
+2) Title: Clarify triage rules, SLAs and treatment of first-time contributors
+- Description: Triage behavior appears inconsistent (quick-closing some bugs, slower replies to new contributors) and the repo has undocumented bias patterns; propose documenting triage steps, response SLAs, and explicit guidance for handling newcomer reports.
+- Repo signals: ISSUE_PATTERNS.md notes quick-close pattern and slower responses for first-time contributors.
+
+3) Title: Capture unwritten rules and common patterns in a concise CONTRIBUTING checklist
+- Description: Several "unwritten rules" (duplicate handling, when feature requests are closed) are scattered in notes — consolidate the norms into CONTRIBUTING so contributors know expectations and reviewers have consistent checklists.
+- Repo signals: ISSUE_PATTERNS.md and CONTRIBUTING.md show norms are only partially documented.
+
+4) Title: Create an ADR/RFC process and document past decisions
+- Description: Architectural and process decisions (Zustand vs Redux, drag-and-drop library, rate-limit strategy) are referenced in PRs but not recorded formally; propose adopting lightweight ADRs or RFCs for major choices and linking them from DISCUSSIONS.
+- Repo signals: DISCUSSIONS.md lists decisions "not documented" and references closed items.
+
+5) Title: Define maintainers, roles, and code-ownership / review policy
+- Description: It's unclear who has final merge authority, how reviews are assigned, or whether there are CODEOWNERS; propose defining maintainers, review rules, and (optionally) a `CODEOWNERS` file.
+- Repo signals: PR archive (PULL_REQUESTS.md) shows repeat reviewers and comments like "we decided" without a visible governance model.
+
+6) Title: Improve milestone/project-board hygiene and milestone semantics
+- Description: Milestones and the project board are out of sync (closed/Done items still in milestones); propose a short process for moving items off milestones and for milestone lifecycles.
+- Repo signals: MILESTONES.md and PROJECT_BOARD.md note issues remain in milestones after being done.
+
+7) Title: Decide required issue templates / disallow blank issues by default
+- Description: config.yml currently allows blank issues; combined with inconsistent template usage this leads to low-quality reports — propose required templates or a lightweight gating triage checklist for blank issues.
+- Repo signals: config.yml has `blank_issues_enabled: true` and CONTRIBUTING says templates exist but "not strictly required."
+
+8) Title: Publish a release & changelog policy
+- Description: There is an empty RELEASE_NOTES.md and ad-hoc release commentary in PRs; propose a simple changelog/release-note practice so contributors and users can track what's released.
+- Repo signals: RELEASE_NOTES.md is empty; release discussion appears informal in PR notes.
+
+9) Title: Add community-health files: Code of Conduct and security disclosure process
+- Description: CONTRIBUTING mentions a code of conduct but no formal `CODE_OF_CONDUCT.md`, and there's no `SECURITY.md` or security contact — propose adding these to reduce friction and surface trust signals.
+- Repo signals: CONTRIBUTING.md lists "Code of Conduct" bullets, but there's no `CODE_OF_CONDUCT.md` or `SECURITY.md` in the repo.
+
+10) Title: Document testing, CI and accessibility expectations (what passes review)
+- Description: PRs reference plans to add axe-core or CI checks but there's no visible policy on required tests, accessibility checks, or when a PR is merge-ready; propose a short "PR readiness" checklist.
+- Repo signals: PULL_REQUESTS.md discussion notes (accessibility tests not implemented) and tests/CI not enforced in docs.
+
+---
+
+If you want, I can draft concise issue templates for any of the example meta-issues above (title + starter text) so you can open them quickly.
