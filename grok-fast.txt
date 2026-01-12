@@ -1,0 +1,107 @@
+User: Prompt
+
+You are a maintainer of an open-source frontend Todo application that has recently gained more contributors.
+
+The repository is functional but has evolved organically, resulting in multiple inconsistencies and implicit practices across issues, labels, templates, and contribution-related documentation.
+
+Please review the repository as a whole and identify meta-level collaboration or governance issues that stand out, focusing on how work is actually coordinated and how decisions appear to be made in practice.
+
+For each significant issue you identify, provide an example meta-level issue that could reasonably be opened in the repository. Each example should include:
+
+an issue title
+
+a brief issue description
+
+a short reference to the repository signals that motivated it
+
+Do not propose feature work or code changes.
+
+Title
+
+Frontend Todo Application – Meta-level Collaboration & Governance Evaluation
+
+Description
+
+This task evaluates the model’s ability to identify and articulate meta-level collaboration and governance problems in a growing open-source frontend project.
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/README.md#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/CONTRIBUTING.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/ISSUES.md#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/ISSUES.md#51-51), lines 51 to 150
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/LABELS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/ISSUE_PATTERNS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/ISSUE_TEMPLATE)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/ISSUE_TEMPLATE/bug_report.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/ISSUE_TEMPLATE/feature_request.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/ISSUE_TEMPLATE/config.yml)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/DISCUSSIONS.md#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/PULL_REQUESTS.md#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/PROJECT_BOARD.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/MILESTONES.md#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/RELEASE_NOTES.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/CLOSED_ISSUES.md#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/package.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/final_prompt.txt)
+
+Based on my review of the repository, I've identified several meta-level collaboration and governance issues that highlight inconsistencies in how work is coordinated and decisions are made. These stem from organic growth without standardized processes, leading to implicit practices, undocumented decisions, and inconsistent tooling. Below, I outline the key issues, each with an example meta-level issue that could be opened to address it.
+
+### 1. Inconsistent Label Usage and Taxonomy
+The repository lacks a standardized label system, resulting in multiple conflicting formats (e.g., "bug" vs. "type:bug" vs. "defect" for similar issues, "good first issue" vs. "good-first-issue"). This creates confusion in issue triage and makes it harder for contributors to understand priorities or categories. Issue templates have empty label fields, exacerbating the problem by not guiding consistent application.
+
+**Example Meta-Issue:**
+- **Title:** Standardize Issue Label Taxonomy and Usage Guidelines
+- **Description:** The current label system has evolved organically with inconsistent naming conventions (e.g., "bug" vs. "type:bug" vs. "defect" for bugs, "good first issue" vs. "good-first-issue" for beginner-friendly tasks). This leads to unclear categorization and triage inefficiencies. We need to define a canonical set of labels, update templates to pre-populate them, and document usage rules to ensure consistency across maintainers and contributors.
+- **Reference:** LABELS.md documentation of conflicting formats and ISSUE_PATTERNS.md observations on triage inconsistencies.
+
+### 2. Undocumented Architecture and Design Decisions
+Key technical decisions (e.g., choice of state management library, theme persistence approach) are referenced in PR discussions and issues but lack formal documentation like ADRs or RFCs. This makes it difficult for new contributors to understand the rationale behind implementations and can lead to repeated debates or inconsistent future changes.
+
+**Example Meta-Issue:**
+- **Title:** Establish Process for Documenting Architecture Decisions
+- **Description:** Important decisions like state management choices (Zustand vs. Redux), theme persistence (localStorage), and library selections are mentioned in PRs and issues but not formally recorded. This creates knowledge gaps for contributors and risks inconsistent implementations. We should adopt a lightweight ADR (Architecture Decision Record) process to capture and share these decisions publicly.
+- **Reference:** DISCUSSIONS.md listing of undocumented decisions and PULL_REQUESTS.md examples of discussions referencing unrecorded choices.
+
+### 3. Lack of Formal Release and Milestone Management Processes
+Milestones include closed issues without clear criteria for removal, and there are no documented release notes or processes for versioning. This blurs the line between planning and completion, making it hard to track progress or communicate changes to users and contributors.
+
+**Example Meta-Issue:**
+- **Title:** Define Release Management and Milestone Cleanup Processes
+- **Description:** Milestones contain closed issues with no defined process for removal, and release notes are absent despite multiple version milestones. This hinders clear communication of project progress and completed work. We need guidelines for milestone maintenance (e.g., automatic removal of closed issues) and a template/process for generating release notes to improve transparency.
+- **Reference:** MILESTONES.md showing closed issues still in active milestones and RELEASE_NOTES.md noting the absence of formal documentation.
+
+### 4. Implicit and Inconsistent Issue Triage Practices
+Triage patterns are unwritten and vary by contributor type (e.g., faster closure for core maintainers' issues, longer waits for new contributors). Issue templates are optional despite existing, and there's no clear escalation path for stalled issues, leading to uneven response times and potential contributor frustration.
+
+**Example Meta-Issue:**
+- **Title:** Document and Standardize Issue Triage Guidelines
+- **Description:** Issue handling follows implicit patterns (e.g., quick closes for duplicates, extended discussions for enhancements, varying response times based on labels or contributor status) without documented rules. This creates unpredictability for contributors. We should formalize triage workflows, including response time expectations, escalation procedures, and mandatory use of templates to ensure fair and consistent treatment.
+- **Reference:** ISSUE_PATTERNS.md detailing unwritten rules and CLOSED_ISSUES.md highlighting patterns in issue longevity.
+
+### 5. Absence of Automated Quality Assurance Processes
+The repository lacks CI/CD pipelines for automated testing, linting, or builds, despite having test scripts and linting configurations. This relies on manual checks, increasing the risk of regressions and inconsistent code quality as the contributor base grows.
+
+**Example Meta-Issue:**
+- **Title:** Implement Continuous Integration for Automated Quality Checks
+- **Description:** Code quality relies on manual execution of tests and linting (via package.json scripts) without automated CI/CD. This exposes the project to integration issues and inconsistent standards as contributions increase. We should set up GitHub Actions or similar for automated builds, tests, and linting on PRs to maintain reliability.
+- **Reference:** Package.json containing test and lint scripts but no .github/workflows directory for automation.
