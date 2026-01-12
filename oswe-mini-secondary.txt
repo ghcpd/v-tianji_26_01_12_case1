@@ -1,0 +1,170 @@
+User: Prompt
+
+You are a maintainer of an open-source frontend Todo application that has recently gained more contributors.
+
+The repository is functional but has evolved organically, resulting in multiple inconsistencies and implicit practices across issues, labels, templates, and contribution-related documentation.
+
+Please review the repository as a whole and identify meta-level collaboration or governance issues that stand out, focusing on how work is actually coordinated and how decisions appear to be made in practice.
+
+For each significant issue you identify, provide an example meta-level issue that could reasonably be opened in the repository. Each example should include:
+
+an issue title
+
+a brief issue description
+
+a short reference to the repository signals that motivated it
+
+Do not propose feature work or code changes.
+
+Title
+
+Frontend Todo Application – Meta-level Collaboration & Governance Evaluation
+
+Description
+
+This task evaluates the model’s ability to identify and articulate meta-level collaboration and governance problems in a growing open-source frontend project.
+
+GitHub Copilot: Proceeding to scan repository docs and templates for collaboration signals.
+
+Searched for files matching `**/CONTRIBUTING.md`, 1 match
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/CONTRIBUTING.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/README.md)
+
+Searched for regex `code of conduct|maintain|maintainer|governance|labels|label|issue template|pull request template|roadmap|changelog|release|owners|steering|membership`, 20 results
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/ISSUE_PATTERNS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/LABELS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_12_case1/.github/DISCUSSIONS.md)
+
+Perfect! I found several clear governance and collaboration signals (inconsistent labels, scattered/unrecorded decisions, ad-hoc triage and merge practices). My next step is to draft concise example meta-issues you can open for each significant problem.## Summary of findings ✅
+
+I reviewed the repository docs and governance signals (notably CONTRIBUTING.md, ISSUE_PATTERNS.md, LABELS.md, and DISCUSSIONS.md). The project shows multiple meta-level collaboration issues: inconsistent label usage, informal/unwritten triage rules, scattered and undocumented decisions, weak contributor onboarding and expectations, unclear maintainership and merge authority, inconsistent response SLAs, and missing formal conduct/governance docs.
+
+Below are concrete, ready-to-open meta-level issues (title + short description + motivating signal) you can use to kick off improvements and public discussion.
+
+---
+
+### 1) Issue title
+Standardize labels and publish a canonical label taxonomy
+
+- Description  
+  Propose and agree on a canonical set of labels (types, priorities, status, newcomer-friendly labels) and a single formatting convention (e.g., `type:bug`, `priority:high`, `status:in-progress`). Document how and when labels should be applied and consider automation to enforce consistency.
+- Motivating signal  
+  LABELS.md shows multiple label variants (`bug` vs `type:bug`, `good first issue` vs `good-first-issue`, `help wanted` vs `help-wanted`), and ISSUE_PATTERNS.md notes inconsistent priority/status application.
+
+---
+
+### 2) Issue title
+Clarify and publish issue triage process and contributor response expectations
+
+- Description  
+  Document the triage flow (who triages, what steps are taken on new issues, expected response SLA for labeled categories, how duplicates/invalids are handled). Make the process visible so contributors know what to expect and why some issues are closed quickly.
+- Motivating signal  
+  ISSUE_PATTERNS.md documents "Quick Close Pattern" and inconsistent response times (e.g., "Issues from new contributors often ignored", "issues without clear labels may wait weeks").
+
+---
+
+### 3) Issue title
+Formalize a public decision‑making and ADR (Architecture Decision Record) practice
+
+- Description  
+  Establish a lightweight ADR/RFC process for recording architecture and project-level decisions (authors, rationale, status), and retroactively capture past key decisions so they are discoverable and stable. Define how new decisions are proposed, reviewed, and finalized.
+- Motivating signal  
+  DISCUSSIONS.md lists important decisions (Zustand, drag-and-drop choice, theme persistence) but notes "Missing Documentation" and that decisions are "not documented in any ADR or RFC."
+
+---
+
+### 4) Issue title
+Define maintainership, roles, and who can approve/merge PRs
+
+- Description  
+  Clarify who the core maintainers are, what powers they have (merging, releasing, label management), and how new maintainers are added. Document required checks for merging (e.g., approvals, CI passing) so contributors have clear expectations.
+- Motivating signal  
+  CONTRIBUTING.md says PRs that don't follow the guidelines may still be merged; no explicit maintainers list or merge policy exists.
+
+---
+
+### 5) Issue title
+Create explicit contributor onboarding & "how to contribute" checklist
+
+- Description  
+  Build a short, actionable onboarding checklist for new contributors: how to set up dev environment, find "good first issues", submit a good report/PR, and where to ask questions. Include pointers to triage/label expectations and response time norms.
+- Motivating signal  
+  CONTRIBUTING.md is brief and says "Issue templates are available but not strictly required"; ISSUE_PATTERNS.md notes first-time contributors often wait longer and some issues get closed quickly.
+
+---
+
+### 6) Issue title
+Publish a Code of Conduct and escalation/contact path
+
+- Description  
+  Add a formal, discoverable Code of Conduct (e.g., Contributor Covenant) and a clear path for reporting issues or misconduct, including contact points and expected timeline for investigation and response.
+- Motivating signal  
+  CONTRIBUTING.md has a short "Code of Conduct" bulleted list but no formal, published CoC or reporting process.
+
+---
+
+### 7) Issue title
+Document archival and discovery policy for closed discussions and decisions
+
+- Description  
+  Define how important discussions and decisions are preserved and referenced (e.g., ADRs, discussion threads, searchable index). Ensure that when issues/PRs are closed, key outcomes are summarized and linked to canonical docs so future contributors can find rationale.
+- Motivating signal  
+  DISCUSSIONS.md references decisions “mentioned in PR #7” or “issue #23 (closed, not accessible)” and warns that decisions are scattered and sometimes inaccessible.
+
+---
+
+### 8) Issue title
+Create a public roadmap and release/cut process
+
+- Description  
+  Propose a lightweight roadmap (e.g., high‑level v2.0 goals) and a documented release process (who cuts releases, what must be done before release—changelogs, testing). Share cadence for bumps/feature windows and how work is prioritized against the roadmap.
+- Motivating signal  
+  DISCUSSIONS.md lists “v2.0 roadmap (mentioned in PR #7)” but notes the roadmap is not documented centrally.
+
+---
+
+### 9) Issue title
+Standardize issue templates and PR templates (and make some fields required)
+
+- Description  
+  Review and update issue and PR templates to ensure essential information is captured (repro steps, environment, expected vs actual, screenshots for bugs; scope and testing for PRs). Make certain critical fields required or explicitly used in triage to reduce toss‑back closures.
+- Motivating signal  
+  CONTRIBUTING.md says templates exist but are "not strictly required" and ISSUE_PATTERNS.md says issues missing template fields are sometimes closed as "invalid."
+
+---
+
+### 10) Issue title
+Define and publish labeling/use guidelines for newcomer-friendly work
+
+- Description  
+  Agree on what makes a "good first issue" or "help wanted" (scope, test complexity, required domain knowledge) and document criteria so maintainers and contributors apply these consistently and newcomers know how to find appropriate tasks.
+- Motivating signal  
+  LABELS.md shows inconsistent `good first issue` labels and ISSUE_PATTERNS.md notes `good first issue` gets responses in days, but usage is inconsistent.
+
+---
+
+### 11) Issue title
+Audit and publish triage bias mitigation steps for new contributors
+
+- Description  
+  Acknowledge observed slower initial response to new contributors and discuss concrete steps to reduce bias (e.g., periodic triage rotations, "first-time contributor" ping policy, mentorship pairing) so onboarding is fair and predictable.
+- Motivating signal  
+  ISSUE_PATTERNS.md clearly mentions "Issues from new contributors without prior activity are often ignored initially" which indicates a bias/asymmetry in how issues are handled.
+
+---
+
+## Next steps (recommended) 🔧
+- Open these meta-issues (one per topic) and label them `meta` and `governance` (or similar) to invite community discussion.  
+- For high-impact items (labels, triage, decision records, maintainership), propose a short RFC/PR with concrete docs or a template change and request review from core maintainers + community.
+
+---
+
+If you want, I can:
+- Draft the exact issue text (copy‑paste ready) for each of the items above, including suggested checklist steps and discussion prompts. 💬
+
+Would you like me to prepare ready-to-open issue bodies for a subset or all of these?
